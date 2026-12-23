@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ATM Machine</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background-color: #1e293b;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .atm-card {
+      background-color: #0f172a;
+      color: #f8fafc;
+      width: 100%;
+      max-width: 380px;
+      padding: 24px;
+      border-radius: 16px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+      border: 1px solid #334155;
+    }
+
+    .atm-card h1 {
+      text-align: center;
+      font-size: 1.5rem;
+      margin-bottom: 16px;
+      color: #38bdf8;
+    }
+
+    .balance-box {
+      background-color: #1e293b;
+      padding: 16px;
+      border-radius: 10px;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .balance-box span {
+      display: block;
+      font-size: 0.9rem;
+      color: #94a3b8;
+      margin-bottom: 4px;
+    }
+
+    .balance-box h2 {
+      font-size: 2rem;
+      color: #4ade80;
+    }
+
+    input[type="number"] {
+      width: 100%;
+      padding: 12px;
+      font-size: 1rem;
+      border-radius: 8px;
+      border: 1px solid #475569;
+      background-color: #1e293b;
+      color: #ffffff;
+      margin-bottom: 12px;
+      outline: none;
+    }
+
+    input[type="number"]:focus {
+      border-color: #38bdf8;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    button {
+      flex: 1;
+      padding: 12px;
+      font-size: 1rem;
+      font-weight: bold;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: transform 0.1s ease, opacity 0.2s ease;
+    }
+
+    button:active {
+      transform: scale(0.97);
+    }
+
+    #depositBtn {
+      background-color: #22c55e;
+      color: #052e16;
+    }
+
+    #withdrawBtn {
+      background-color: #ef4444;
+      color: #ffffff;
+    }
+
+    #resetBtn {
+      width: 100%;
+      background-color: #334155;
+      color: #e2e8f0;
+      margin-bottom: 12px;
+    }
+
+    #message {
+      text-align: center;
+      font-size: 0.95rem;
+      min-height: 22px;
+    }
+
+    .success { color: #4ade80; }
+    .error { color: #f87171; }
+  </style>
+</head>
+<body>
+
+  <div class="atm-card">
+    <h1>ATM Machine</h1>
+
+    <div class="balance-box">
+      <span>Current Balance</span>
+      <h2 id="balanceDisplay">₹5000</h2>
+    </div>
+
+    <input type="number" id="amountInput" placeholder="Enter amount (e.g. 500)">
+
+    <div class="btn-group">
+      <button id="depositBtn">Deposit</button>
+      <button id="withdrawBtn">Withdraw</button>
+    </div>
+
+    <button id="resetBtn">Reset Balance</button>
+
+    <p id="message"></p>
+  </div>
+
+  <script>
+    // 1. State (Starting Balance)
+    let balance = 5000;
+
+    // 2. Select DOM Elements
+    const balanceDisplay = document.getElementById("balanceDisplay");
+    const amountInput = document.getElementById("amountInput");
+    const depositBtn = document.getElementById("depositBtn");
+    const withdrawBtn = document.getElementById("withdrawBtn");
+    const resetBtn = document.getElementById("resetBtn");
+    const message = document.getElementById("message");
+
+    // 3. Helper Function to update UI
+    const updateUI = (text, type) => {
+      balanceDisplay.textContent = `₹${balance}`;
+      message.textContent = text;
+      message.className = type; // "success" or "error"
+      amountInput.value = "";
+    };
+
+    // 4. Deposit Function
+    const handleDeposit = () => {
+      const amount = Number(amountInput.value);
+
+      if (amount <= 0 || isNaN(amount)) {
+        updateUI("Please enter a valid positive amount.", "error");
+        return;
+      }
+
+      balance += amount;
+      updateUI(`Deposited ₹${amount} successfully!`, "success");
+    };
+
+    // 5. Withdraw Function
+    const handleWithdraw = () => {
+      const amount = Number(amountInput.value);
+
+      if (amount <= 0 || isNaN(amount)) {
+        updateUI("Please enter a valid positive amount.", "error");
+        return;
+      }
+
+      if (amount > balance) {
+        updateUI("Insufficient balance!", "error");
+        return;
+      }
+
+      balance -= amount;
+      updateUI(`Withdrew ₹${amount} successfully!`, "success");
+    };
+
+    // 6. Reset Function
+    const handleReset = () => {
+      balance = 5000;
+      updateUI("Balance reset to ₹5000.", "success");
+    };
+
+    // 7. Attach Event Listeners
+    depositBtn.addEventListener("click", handleDeposit);
+    withdrawBtn.addEventListener("click", handleWithdraw);
+    resetBtn.addEventListener("click", handleReset);
+  </script>
+
+</body>
+</html>
